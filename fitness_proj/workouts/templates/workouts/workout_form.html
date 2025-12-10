@@ -1,0 +1,50 @@
+{% extends 'members/base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-center mt-5">
+    <div class="card shadow-lg p-4" style="width: 550px; border-radius: 20px;">
+        
+        <h2 class="fw-bold text-center mb-4">Add Workout</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Workout Name -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Workout Name</label>
+                <input type="text" name="name" class="form-control form-control-lg" 
+                       placeholder="Enter workout name" required>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea name="description" rows="3" 
+                          class="form-control form-control-lg"
+                          placeholder="Describe your workout" required></textarea>
+            </div>
+
+            <!-- Duration -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Duration (minutes)</label>
+                <input type="number" name="duration" class="form-control form-control-lg"
+                       placeholder="e.g., 45" required>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{% url 'workouts:workout_list' %}" 
+                   class="btn btn-outline-secondary btn-lg px-4">
+                    Back to Workout List
+                </a>
+
+                <button type="submit" class="btn btn-primary btn-lg px-5">
+                    Save
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

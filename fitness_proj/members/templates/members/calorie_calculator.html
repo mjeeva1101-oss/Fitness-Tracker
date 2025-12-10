@@ -1,0 +1,150 @@
+{% extends "members/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+/* 🔥 Background Styling */
+.calorie-bg {
+    background: url("https://images.unsplash.com/photo-1554288245-1720b3dc09c8?q=80&w=1600") center/cover no-repeat;
+    padding: 40px;
+    border-radius: 15px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* ✨ Fade Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🎯 Card Style */
+.calorie-card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(4px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+/* ✨ Buttons Animation */
+.btn-animated {
+    transition: 0.3s ease !important;
+}
+.btn-animated:hover {
+    transform: scale(1.07);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* 🔥 Result Box Animation */
+.result-box {
+    background: #ffffffdd;
+    padding: 20px;
+    border-radius: 15px;
+    animation: popIn 0.7s ease-out;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+</style>
+
+<div class="container mt-4">
+    <div class="calorie-bg">
+
+        <h2 class="text-white fw-bold mb-4">🔥 Calorie Calculator</h2>
+
+        <div class="calorie-card">
+            <form id="calorie-form" method="post" class="row g-3">
+                {% csrf_token %}
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Age</label>
+                    <input type="number" name="age" id="age" class="form-control" value="25">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Gender</label>
+                    <select name="gender" id="gender" class="form-select">
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Height (cm)</label>
+                    <input type="number" name="height_cm" id="height_cm" class="form-control" value="170">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Weight (kg)</label>
+                    <input type="number" name="weight_kg" id="weight_kg" class="form-control" value="70">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="fw-bold">Activity</label>
+                    <select name="activity_level" id="activity_level" class="form-select">
+                        <option value="sedentary">Sedentary</option>
+                        <option value="light">Light</option>
+                        <option value="moderate" selected>Moderate</option>
+                        <option value="very">Very</option>
+                        <option value="extra">Extra</option>
+                    </select>
+                </div>
+
+                <div class="col-md-12 mt-3">
+                    <button type="button" class="btn btn-primary btn-animated" onclick="calculateClientSide()">Calculate (Client)</button>
+                    <button type="submit" class="btn btn-secondary btn-animated">Calculate (Server)</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="client-result" class="mt-4"></div>
+
+        {% if result %}
+        <div class="result-box mt-4">
+            <h4 class="fw-bold">Server-side Result</h4>
+            <ul>
+                <li><strong>BMR:</strong> {{ result.bmr }} kcal</li>
+                <li><strong>TDEE:</strong> {{ result.tdee }} kcal</li>
+                <li><strong>Target Calories:</strong> {{ result.target_loss_calories }} kcal</li>
+            </ul>
+            <a href="{% url 'members:diet_plan' %}" class="btn btn-success btn-animated">Make Diet Plan</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function calculateClientSide() {
+    const age = document.getElementById("age").value;
+    const gender = document.getElementById("gender").value;
+    const height = document.getElementById("height_cm").value;
+    const weight = document.getElementById("weight_kg").value;
+
+    let bmr = 0;
+    if (gender === "M") {
+        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+    } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+    }
+
+    const resultBox = `
+        <div class="result-box">
+            <h4>Client-side Result</h4>
+            <p><strong>BMR:</strong> ${bmr.toFixed(2)} kcal</p>
+        </div>
+    `;
+
+    document.getElementById("client-result").innerHTML = resultBox;
+}
+</script>
+
+{% endblock %}

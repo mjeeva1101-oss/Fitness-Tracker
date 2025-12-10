@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+/* Background */
+body {
+    background: linear-gradient(135deg, #eef3ff, #ffffff);
+}
+
+/* Center layout */
+.center-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+/* Outer table-like container */
+.table-box {
+    width: 95%;
+    max-width: 950px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #dfe6f5;
+    box-shadow: 
+        0 12px 25px rgba(0,0,0,0.08),
+        0 5px 12px rgba(0,0,0,0.05);
+    padding: 0;
+    animation: fadeSlide 0.7s ease;
+}
+
+/* Animation */
+@keyframes fadeSlide {
+    0% { transform: translateY(25px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Header row style */
+.table-header {
+    background: #e9efff;
+    padding: 20px;
+    border-bottom: 1px solid #dfe6f5;
+    border-radius: 14px 14px 0 0;
+}
+
+/* Title inside header */
+.table-header h2 {
+    margin: 0;
+    font-weight: 700;
+    text-align: center;
+    color: #333;
+}
+
+/* Content body inside table */
+.table-body {
+    padding: 30px 40px;
+    background: #fdfdff;
+}
+
+/* Add Button */
+.btn-add {
+    background: #5c88ff;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(92,136,255,0.35);
+}
+
+/* Table styling */
+.table-content {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #ebeff7;
+}
+
+.table-content thead {
+    background: #dfe6ff;
+}
+
+.table-content tbody tr:hover {
+    background: #f4f7ff;
+    transition: 0.2s;
+}
+
+/* Action buttons */
+.action-btn {
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+</style>
+
+<!-- ==============================
+     Final Table Box Layout
+=============================== -->
+<div class="center-wrapper">
+
+    <div class="table-box">
+
+        <!-- Table Header Section -->
+        <div class="table-header">
+            <h2>Attendance List</h2>
+        </div>
+
+        <!-- Table Inner Body -->
+        <div class="table-body">
+
+            <div class="text-center">
+                <a href="{% url 'workouts:attendance_add' %}" class="btn btn-add">
+                    ➕ Add Attendance
+                </a>
+            </div>
+
+            <!-- Table -->
+            <table class="table table-content">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th style="width: 180px;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for attendance in attendances %}
+                    <tr>
+                        <td>{{ attendance.member_name }}</td>
+                        <td>{{ attendance.date }}</td>
+                        <td>
+                            {% if attendance.status == "present" %}
+                                <span class="badge bg-success px-3 py-2">Present</span>
+                            {% else %}
+                                <span class="badge bg-danger px-3 py-2">Absent</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'workouts:attendance_edit' attendance.id %}"
+                               class="btn btn-warning action-btn">Edit</a>
+
+                            <a href="{% url 'workouts:attendance_delete' attendance.id %}"
+                               class="btn btn-danger action-btn">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

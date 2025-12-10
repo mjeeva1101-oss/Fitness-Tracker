@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ff5858, #fb8d8d);
+        min-height: 100vh;
+        padding-top: 70px;
+    }
+
+    .delete-card {
+        max-width: 480px;
+        margin: auto;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 
+            0 10px 30px rgba(0,0,0,0.25),
+            0 0 30px rgba(255,255,255,0.4);
+        animation: popIn 0.5s ease-out, glowPulse 2.8s infinite ease-in-out;
+    }
+
+    @keyframes popIn {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glowPulse {
+        0% { box-shadow: 0 10px 30px rgba(0,0,0,0.25), 0 0 20px rgba(255,255,255,0.2); }
+        50% { box-shadow: 0 14px 40px rgba(0,0,0,0.35), 0 0 35px rgba(255,255,255,0.6); }
+        100% { box-shadow: 0 10px 30px rgba(0,0,0,0.25), 0 0 20px rgba(255,255,255,0.2); }
+    }
+
+    h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 18px;
+        margin-bottom: 25px;
+        color: #444;
+    }
+
+    .btn-danger {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        background: #e63946;
+        border: none;
+        box-shadow: 0 6px 18px rgba(230,57,70,0.4);
+        transition: transform 0.2s ease;
+    }
+
+    .btn-danger:hover {
+        transform: scale(1.05);
+    }
+
+    .btn-secondary {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 16px;
+        margin-top: 12px;
+        background: #d2d2d2;
+        color: #000;
+    }
+</style>
+
+
+<div class="delete-card">
+    <h2>Confirm Delete</h2>
+
+    <p>
+        Are you sure you want to delete the attendance record for 
+        <strong>{{ attendance.member.name }}</strong>?
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    </form>
+
+    <a href="{% url 'workouts:attendance_list' %}" class="btn btn-secondary">
+        Cancel
+    </a>
+</div>
+
+{% endblock %}

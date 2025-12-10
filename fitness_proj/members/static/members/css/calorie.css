@@ -1,0 +1,70 @@
+/* Page Wrapper */
+.calorie-wrapper {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Heading */
+.calorie-wrapper h2 {
+    text-align: center;
+    color: #2b2f3a;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* Form Inputs */
+#calorie-form label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+#calorie-form input,
+#calorie-form select {
+    border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px solid #cdd3dd;
+    transition: 0.3s;
+}
+
+#calorie-form input:focus,
+#calorie-form select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 6px rgba(13,110,253,0.3);
+}
+
+/* Buttons */
+#calorie-form .btn {
+    margin-right: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+/* Result Box */
+#client-result, .server-box {
+    background: #f1f8ff;
+    padding: 20px;
+    border-left: 4px solid #0d6efd;
+    border-radius: 10px;
+    margin-top: 20px;
+    animation: fadeUp 0.4s ease-in-out;
+}
+
+.server-box ul {
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+.server-box li {
+    margin-bottom: 6px;
+}
+
+/* Animation */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0px); }
+}

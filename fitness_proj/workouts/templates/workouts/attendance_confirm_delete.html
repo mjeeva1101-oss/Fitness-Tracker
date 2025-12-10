@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ff5353, #ff8b8b);
+        min-height: 100vh;
+    }
+
+    .delete-card {
+        background: white;
+        max-width: 450px;
+        margin: 90px auto;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        animation: popIn 0.4s ease-in-out;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #444;
+        margin-bottom: 25px;
+    }
+
+    .btn-danger {
+        width: 100%;
+        padding: 10px;
+        border-radius: 12px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(255,0,0,0.4);
+    }
+
+    .btn-secondary {
+        width: 100%;
+        padding: 10px;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+
+    @keyframes popIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to   { opacity: 1; transform: scale(1); }
+    }
+</style>
+
+<div class="delete-card">
+    <h2>Confirm Delete</h2>
+
+    <p>Are you sure you want to delete attendance record for  
+        <strong>{{ attendance.member.name }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    </form>
+
+    <a href="{% url 'workouts:attendance_list' %}" class="btn btn-secondary">
+        Cancel
+    </a>
+</div>
+
+{% endblock %}

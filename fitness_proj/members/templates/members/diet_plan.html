@@ -1,0 +1,116 @@
+{% extends "members/base.html" %}
+{% block content %}
+
+<style>
+/* ---------- PAGE STYLING ---------- */
+.diet-page {
+    max-width: 1100px;
+    margin: auto;
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- CARD ANIMATION ---------- */
+.diet-card {
+    transition: all 0.3s ease;
+    border-radius: 18px !important;
+}
+
+.diet-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ---------- MEAL TITLE ---------- */
+.meal-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* ---------- CALORIE HIGHLIGHT ---------- */
+.cal-box {
+    background: #f0f9ff;
+    border-left: 6px solid #0d6efd;
+    padding: 15px;
+    border-radius: 12px;
+}
+</style>
+
+<div class="diet-page">
+
+    <h2 class="text-center mb-4 fw-bold">Personalized Diet Plan</h2>
+
+    <div class="cal-box mb-4">
+        <h5>Your Daily Target: <span class="text-primary fw-bold">{{ calories }} kcal</span></h5>
+        <p class="mb-0">Based on your calorie calculation, follow this meal plan for healthy weight control.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- BREAKFAST -->
+        <div class="col-md-4">
+            <div class="card diet-card p-3 shadow-sm">
+                <h3 class="meal-title text-primary">🥣 Breakfast</h3>
+                <ul class="mt-2">
+                    <li>Oats with skim milk</li>
+                    <li>1 Banana</li>
+                    <li>2 Egg whites</li>
+                    <li>Green tea</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- LUNCH -->
+        <div class="col-md-4">
+            <div class="card diet-card p-3 shadow-sm">
+                <h3 class="meal-title text-success">🍛 Lunch</h3>
+                <ul class="mt-2">
+                    <li>1 cup steamed rice / 2 chapati</li>
+                    <li>Grilled chicken / Paneer</li>
+                    <li>Vegetable salad</li>
+                    <li>Curd (small bowl)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DINNER -->
+        <div class="col-md-4">
+            <div class="card diet-card p-3 shadow-sm">
+                <h3 class="meal-title text-danger">🍲 Dinner</h3>
+                <ul class="mt-2">
+                    <li>Vegetable soup</li>
+                    <li>Grilled fish / Paneer</li>
+                    <li>Mixed vegetables</li>
+                    <li>1 small fruit</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SNACKS -->
+        <div class="col-md-12">
+            <div class="card diet-card p-3 shadow-sm mt-3">
+                <h3 class="meal-title text-warning">🍎 Healthy Snacks</h3>
+                <ul class="mt-2">
+                    <li>Almonds (6–8)</li>
+                    <li>1 Apple or Orange</li>
+                    <li>Peanut butter with toast</li>
+                    <li>Green tea or Lemon water</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'members:calorie_calculator' %}" class="btn btn-primary btn-lg">
+            🔄 Recalculate Calories
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

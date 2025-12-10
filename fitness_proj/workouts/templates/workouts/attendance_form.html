@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #4e54c8, #8f94fb);
+        min-height: 100vh;
+    }
+
+    .edit-card {
+        background: white;
+        max-width: 450px;
+        margin: 80px auto;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: floatUp 0.5s ease-in-out;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 10px;
+        border-radius: 12px;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(78,84,200,0.3);
+    }
+
+    .btn-secondary {
+        width: 100%;
+        border-radius: 12px;
+        padding: 10px;
+        margin-top: 10px;
+        font-weight: 600;
+        background: #ddd;
+        color: black;
+    }
+
+    @keyframes floatUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-control {
+        border-radius: 10px !important;
+        padding: 10px !important;
+    }
+</style>
+
+<div class="edit-card">
+    <h2>{{ title }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+
+    <a href="{% url 'workouts:attendance_list' %}" class="btn btn-secondary">
+        Back to Attendance List
+    </a>
+</div>
+
+{% endblock %}

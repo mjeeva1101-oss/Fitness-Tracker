@@ -1,0 +1,80 @@
+/* body { background: #f8fafc; }
+.card { border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); } */
+
+body {
+    background: url('/static/images/fitness-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Overlay to make text readable */
+.overlay {
+    background: rgba(17, 127, 134, 0.7);
+    min-height: 100vh;
+    padding-top: 40px;
+}
+
+/* Workout heading */
+.page-title {
+    font-weight: 700;
+    color: #222;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Add button */
+.btn-add {
+    background: #ea00ff;
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 18px;
+}
+
+.btn-add:hover {
+    background: #0047b3;
+}
+
+/* Table container card */
+.table-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Table */
+.table th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Buttons */
+.btn-edit {
+    background: #f3b400;
+    color: white;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+.btn-edit:hover {
+    background: #c99700;
+}
+
+.btn-delete {
+    background: #ff4d4d;
+    color: white;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+.btn-delete:hover {
+    background: #cc0000;
+}

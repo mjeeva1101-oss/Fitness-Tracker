@@ -1,0 +1,126 @@
+<form method="POST" action="{% url 'members:register' %}" class="register-3d-form">
+    {% csrf_token %}
+
+    <div class="form-title">✨ Create Your Account</div>
+
+    <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+    </div>
+
+    <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+    </div>
+
+    <button type="submit" class="btn-submit">Register</button>
+</form>
+
+
+<style>
+/* Full page background */
+body {
+    background: linear-gradient(135deg, #00c9ff, #92fe9d);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+}
+
+/* 3D Form Container */
+.register-3d-form {
+    width: 380px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    box-shadow: 
+        0 15px 30px rgba(0,0,0,0.25),
+        0 0 20px rgba(255,255,255,0.5);
+    animation: floatUp 0.8s ease-out;
+    transform-style: preserve-3d;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* Floating animation */
+@keyframes floatUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form Title */
+.form-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
+
+/* Input Fields */
+.register-3d-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    background: rgba(255,255,255,0.85);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+    transition: 0.2s;
+}
+
+/* Input Focus Glow */
+.register-3d-form input:focus {
+    box-shadow: 0 0 12px rgba(0, 255, 204, 0.9),
+                inset 0 2px 6px rgba(0,0,0,0.25);
+    transform: scale(1.03);
+}
+
+/* Labels */
+.form-group label {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 5px;
+    display: block;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+/* 3D Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    border: none;
+    color: #222;
+    cursor: pointer;
+    box-shadow: 
+        0 8px 20px rgba(255, 154, 158, 0.5),
+        inset 0 0 8px rgba(255,255,255,0.5);
+    transition: 0.25s ease-in-out;
+}
+
+/* Button Hover */
+.btn-submit:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:
+        0 12px 24px rgba(255, 154, 158, 0.7),
+        inset 0 0 10px rgba(255,255,255,0.6);
+}
+
+/* Button Active Press Effect */
+.btn-submit:active {
+    transform: scale(0.95);
+}
+</style>
