@@ -19,8 +19,8 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include(('members.urls','members'), namespace='members')),
-    path('workouts/', include(('workouts.urls','workouts'), namespace='workouts')),
-
+    path('', include(('members.urls','members'), namespace='members')),  # this is fine
+    path('workouts/', include('workouts.urls')),  # ✅ just include normally
 ]
+
 

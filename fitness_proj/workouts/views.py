@@ -34,8 +34,8 @@ def workout_edit(request, id):
         form = WorkoutForm(instance=workout)
     return render(request, 'workouts/workout_form.html', {'form': form, 'title': 'Edit Workout'})
 
-def workout_delete(request, pk):
-    workout = get_object_or_404(Workout, pk=pk)
+def workout_delete(request, id):
+    workout = get_object_or_404(Workout, id=id)
 
     if request.method == "POST":
         workout.delete()

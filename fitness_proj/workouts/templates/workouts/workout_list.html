@@ -151,34 +151,43 @@ body {
     </div>
 
     <!-- Main content -->
-    <div class="main-content">
+   <div class="main-content">
 
-        <!-- Workouts Section -->
-        <h2 class="page-title">💪 Workout Programs</h2>
-        <div class="text-end mb-4">
-            <a href="{% url 'workouts:workout_add' %}" class="btn btn-success btn-anim">➕ Add Workout</a>
-        </div>
-        <div class="card-grid">
-            {% for workout in workouts %}
-            <div class="card">
-                {% if workout.image %}
+    <!-- Workouts Section -->
+    <h2 class="page-title">💪 Workout Programs</h2>
+    
+
+    <div class="card-grid">
+        {% for workout in workouts %}
+        <div class="card">
+            <!-- Workout Image -->
+            {% if workout.image %}
                 <img src="{{ workout.image.url }}" class="card-img">
-                {% else %}
-                <img src="https://images.unsplash.com/photo-1554288245-1720b3dc09c8?q=80&w=1200" class="card-img">
-                {% endif %}
-                <h4 class="fw-bold">{{ workout.name }}</h4>
-                <p>{{ workout.description|truncatewords:20 }}</p>
-                <div class="d-flex justify-content-between mt-3">
-                    <a href="{% url 'workouts:workout_edit' workout.id %}" class="btn btn-primary btn-anim">✏️ Edit</a>
-                    <a href="{% url 'workouts:workout_delete' workout.id %}" class="btn btn-danger btn-anim" onclick="return confirm('Delete this workout?');">🗑 Delete</a>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
+            {% else %}
+            {% endif %}
 
-        {% if workouts|length == 0 %}
-        <p class="text-center mt-5" style="font-size:20px;">No workouts added yet. Start your fitness journey! 💥</p>
-        {% endif %}
+            <h4 class="fw-bold">{{ workout.name }}</h4>
+            <p>{{ workout.description|truncatewords:20 }}</p>
+
+            <div class="d-flex justify-content-between mt-3">
+                <!-- Edit button -->
+
+                <!-- Delete form -->
+                <form action="{% url 'workouts:workout_delete' workout.id %}" method="POST" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-anim" onclick="return confirm('Delete this workout?');">🗑 Delete</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if workouts|length == 0 %}
+    <p class="text-center mt-5" style="font-size:20px;">No workouts added yet. Start your fitness journey! 💥</p>
+    {% endif %}
+
+</div>
+
 
         <!-- Attendance Section -->
         <h2 class="page-title mt-5">📋 Attendance List</h2>
